@@ -1,0 +1,20 @@
+name: Windows build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test
+        shell: powershell
+        run: .\build.ps1 -Test
+      - name: Upload portable app
+        uses: actions/upload-artifact@v4
+        with:
+          name: DevFolderCleaner-windows
+          path: |
+            dist/DevFolderCleaner.exe
+            README.md
+            LICENSE

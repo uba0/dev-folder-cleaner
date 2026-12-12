@@ -1,0 +1,194 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Dev Folder Cleaner" Background="#AABAD3" WindowStyle="None" AllowDrop="True" Foreground="#16223D" FontFamily="Segoe UI" FontSize="14" Width="990" Height="724" MinWidth="815" MinHeight="620" WindowStartupLocation="CenterScreen" UseLayoutRounding="True">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Muted" Color="#41516C"/>
+  <Geometry x:Key="Folder">M2,8 V6 Q2,3 5,3 H9 L12,6 H19 Q22,6 22,9 V17 Q22,21 18,21 H6 Q2,21 2,17 Z M3,9 H14</Geometry>
+  <Geometry x:Key="Search">M17,10 A7,7 0 1 1 3,10 A7,7 0 1 1 17,10 M15,15 L21,21</Geometry>
+  <Geometry x:Key="Trash">M3,6 H21 M9,6 V3 H15 V6 M5,6 L6,18 Q6,21 9,21 H15 Q18,21 18,18 L19,6 M10,10 V16 M14,10 V16</Geometry>
+  <Style TargetType="Path">
+   <Setter Property="Width" Value="24"/><Setter Property="Height" Value="24"/>
+   <Setter Property="Stroke" Value="#192845"/>
+   <Setter Property="StrokeThickness" Value="2.15"/><Setter Property="StrokeLineJoin" Value="Round"/>
+   <Setter Property="StrokeStartLineCap" Value="Round"/><Setter Property="StrokeEndLineCap" Value="Round"/>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="17,10"/>
+   <Setter Property="Background" Value="#75FFFFFF"/><Setter Property="Foreground" Value="#1B3054"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="Box" CornerRadius="12" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+     <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".78"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".62"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Background" Value="#55FFFFFF"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  <Style.Triggers><Trigger Property="Name" Value="Clean"><Setter Property="Foreground" Value="White"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="#52647E"/></Trigger></Style.Triggers></Style>
+  <Style TargetType="TextBox">
+   <Setter Property="BorderThickness" Value="0"/><Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Foreground" Value="#172440"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style x:Key="Card" TargetType="Border">
+   <Setter Property="CornerRadius" Value="20"/><Setter Property="Background"><Setter.Value>
+    <LinearGradientBrush StartPoint="0,0" EndPoint=".85,1">
+     <GradientStop Color="#B8F6FAFF" Offset="0"/><GradientStop Color="#79E4EDFC" Offset="1"/>
+    </LinearGradientBrush>
+   </Setter.Value></Setter>
+   <Setter Property="BorderBrush" Value="#AAFFFFFF"/><Setter Property="BorderThickness" Value="1"/>
+  </Style>
+  <Style TargetType="CheckBox">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="VerticalAlignment" Value="Center"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+    <Border Padding="6" Background="Transparent"><Border x:Name="Square" CornerRadius="6" BorderThickness="1.5" BorderBrush="#7183A1" Width="21" Height="21">
+     <Path x:Name="Tick" StrokeThickness="2" StrokeLineJoin="Round" Data="M3,9 L7,13 L15,5" Width="18" Height="18" Stroke="White" Visibility="Hidden"/>
+    </Border></Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="Square" Property="Background" Value="#3156BF"/><Setter TargetName="Square" Property="BorderBrush" Value="#3156BF"/><Setter TargetName="Tick" Property="Visibility" Value="Visible"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".35"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Grid Name="Frame" ClipToBounds="True">
+  <Grid IsHitTestVisible="False">
+   <Grid.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#B2C7E4" Offset="0"/><GradientStop Color="#99ADCC" Offset=".52"/><GradientStop Color="#A8A9CE" Offset="1"/>
+   </LinearGradientBrush></Grid.Background>
+   <Grid CacheMode="BitmapCache">
+    <Grid.Effect><BlurEffect Radius="94"/></Grid.Effect>
+    <Ellipse HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-85,65,0,0" Width="390" Height="390" Fill="#916B99E2"/>
+    <Ellipse HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-165,75,0" Width="420" Height="430" Fill="#A9A1E2DE"/>
+    <Ellipse HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,60,-205" Width="550" Height="410" Fill="#858994E0"/>
+   </Grid>
+  </Grid>
+ <Grid Margin="25,0,25,20">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Height="62" Margin="2,0,-12,0">
+   <StackPanel Name="Caption" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+    <Button Name="Minimize" AutomationProperties.Name="Minimize" ToolTip="Minimize" Width="40" Height="34" Padding="0" Margin="2,0" Background="#29FFFFFF">
+     <Path Name="MinimizeIcon" StrokeThickness="1.6" Data="M6,12 H18"/>
+    </Button>
+    <Button Name="Maximize" AutomationProperties.Name="Maximize" ToolTip="Maximize" Width="40" Height="34" Padding="0" Margin="2,0" Background="#29FFFFFF">
+     <Path Name="MaximizeIcon" StrokeThickness="1.6" Data="M8,6 H16 Q18,6 18,8 V16 Q18,18 16,18 H8 Q6,18 6,16 V8 Q6,6 8,6 Z"/>
+    </Button>
+    <Button Name="Close" AutomationProperties.Name="Close" ToolTip="Close" Width="40" Height="34" Padding="0" Margin="2,0" Background="#29FFFFFF">
+     <Path Name="CloseIcon" StrokeThickness="1.6" Data="M6,6 L18,18 M18,6 L6,18"/>
+    </Button>
+   </StackPanel>
+   <Border Width="32" Height="32" Background="#16233F" CornerRadius="10">
+    <Viewbox Width="22"><Path Stroke="White" Data="M2,9 V6 Q2,3 5,3 H9 L12,6 H19 Q22,6 22,9 V17 Q22,21 18,21 H6 Q2,21 2,17 Z M7,11 L10,14 L7,17 M13,17 H17"/></Viewbox>
+   </Border>
+   <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" FontSize="18" FontWeight="SemiBold" Text="Dev Folder Cleaner"/>
+  </DockPanel>
+  <Border Grid.Row="1" Style="{StaticResource Card}" Padding="12">
+   <StackPanel>
+   <DockPanel>
+    <Button Name="Scan" DockPanel.Dock="Right" Background="#3156BF" Foreground="White" Margin="10,0,0,0">
+     <StackPanel Orientation="Horizontal"><Viewbox Width="19"><Path Stroke="White" Data="{StaticResource Search}"/></Viewbox><TextBlock Name="ScanLabel" Text="Scan folder" Margin="8,0,0,0"/></StackPanel>
+    </Button>
+    <Button Name="Browse" DockPanel.Dock="Right" Content="+ Add folder"/>
+    <Button Name="Places" Content="Find projects" DockPanel.Dock="Right" Margin="0,0,8,0" ToolTip="Find common project folders"/>
+    <Path Data="{StaticResource Folder}" Margin="6,0,10,0"/>
+    <Grid Margin="0,0,10,0">
+     <TextBlock Name="PathHint" Text="Paste a path or drop folders" VerticalAlignment="Center" Foreground="{StaticResource Muted}" Margin="3,0" IsHitTestVisible="False"/>
+     <TextBox Name="Location" AutomationProperties.Name="Folder to add"/>
+    </Grid>
+   </DockPanel>
+   <ScrollViewer Name="FolderList" VerticalScrollBarVisibility="Auto" MaxHeight="78" Margin="0,8,0,0">
+    <WrapPanel Name="Folders"/>
+   </ScrollViewer>
+   </StackPanel>
+  </Border>
+  <UniformGrid Grid.Row="2" Columns="3" Margin="0,16">
+   <Border Style="{StaticResource Card}" Padding="18,16" Margin="0,0,10,0">
+    <DockPanel>
+     <Border Background="#E3EDFF" CornerRadius="14" Width="46" Height="46" Margin="0,0,14,0">
+      <Viewbox Width="26"><Path Data="M2,15 L5,5 Q6,3 9,3 H15 Q18,3 19,5 L22,15 V18 Q22,21 19,21 H5 Q2,21 2,18 Z M2,14 H22 M6,17.5 H11 M17,17.5 H18"/></Viewbox>
+     </Border>
+     <StackPanel><TextBlock Text="Dependency size" Foreground="{StaticResource Muted}"/><TextBlock Name="Total" FontSize="24" FontWeight="SemiBold"/></StackPanel>
+    </DockPanel>
+   </Border>
+   <Border Style="{StaticResource Card}" Padding="18,16" Margin="5,0">
+    <DockPanel>
+     <Border Background="#E1F6F1" CornerRadius="14" Width="46" Height="46" Margin="0,0,14,0">
+      <Viewbox Width="26"><Path Data="M2,7 L12,2 L22,7 L12,12 Z M2,12 L12,17 L22,12 M2,17 L12,22 L22,17"/></Viewbox>
+     </Border>
+     <StackPanel><TextBlock Text="Folders found" Foreground="{StaticResource Muted}"/><TextBlock Name="Count" FontSize="24" FontWeight="SemiBold"/></StackPanel>
+    </DockPanel>
+   </Border>
+   <Border Style="{StaticResource Card}" Padding="18,16" Margin="10,0,0,0">
+    <DockPanel>
+     <Border Background="#EDE9FF" CornerRadius="14" Width="46" Height="46" Margin="0,0,14,0">
+      <Viewbox Width="26"><Path Data="M8,2 H16 Q22,2 22,8 V16 Q22,22 16,22 H8 Q2,22 2,16 V8 Q2,2 8,2 Z M7,12 L11,16 L17,9"/></Viewbox>
+     </Border>
+     <StackPanel><TextBlock Text="Selected size" Foreground="{StaticResource Muted}"/><TextBlock Name="Selected" FontSize="24" FontWeight="SemiBold"/></StackPanel>
+    </DockPanel>
+   </Border>
+  </UniformGrid>
+  <Border Grid.Row="3" Style="{StaticResource Card}">
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <DockPanel Margin="22,16,18,14">
+     <Button Name="Clear" DockPanel.Dock="Right" Content="Clear" Background="#32FFFFFF" Padding="12,7"/>
+     <Button Name="SelectAll" DockPanel.Dock="Right" Content="Select visible" Padding="13,7" Margin="12,0,2,0"/>
+     <Border DockPanel.Dock="Right" Width="196" CornerRadius="11" Background="#66FFFFFF" Padding="10,6">
+      <DockPanel><Viewbox Width="18" Margin="0,0,6,0"><Path Data="{StaticResource Search}" Stroke="#576883"/></Viewbox>
+       <Grid><TextBlock Name="Hint" Text="Filter projects" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="3,0" IsHitTestVisible="False"/><TextBox Name="Filter" AutomationProperties.Name="Filter projects"/></Grid>
+      </DockPanel>
+     </Border>
+     <TextBlock Text="Projects" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center"/>
+    </DockPanel>
+    <Grid Grid.Row="1">
+     <ScrollViewer Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <ItemsControl Name="Rows">
+       <ItemsControl.ItemTemplate><DataTemplate>
+        <Border BorderThickness="0,1,0,0" BorderBrush="#65FFFFFF" Padding="15,11,22,11" Background="Transparent">
+         <DockPanel>
+          <CheckBox Tag="{Binding}" IsChecked="{Binding Selected,Mode=OneWay}" IsEnabled="{Binding CanRecycle}" AutomationProperties.Name="{Binding Project}" Margin="0,0,12,0"/>
+          <StackPanel DockPanel.Dock="Right" Width="110">
+           <TextBlock Text="{Binding DisplaySize}" TextAlignment="Right" FontWeight="SemiBold"/>
+           <TextBlock Text="{Binding FileCount}" TextAlignment="Right" FontSize="12" Foreground="{StaticResource Muted}"/>
+          </StackPanel>
+          <Button DockPanel.Dock="Right" ToolTip="Show in Explorer" AutomationProperties.Name="Show in Explorer" Tag="{Binding}" Background="#32FFFFFF" Padding="9">
+           <Viewbox Width="20"><Path Width="24" Height="24" Stroke="#314869" StrokeThickness="2.15" StrokeLineJoin="Round" Data="{StaticResource Folder}"/></Viewbox>
+          </Button>
+          <StackPanel ToolTip="{Binding Path}">
+           <TextBlock Text="{Binding Project}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+           <TextBlock Text="{Binding Path}" TextTrimming="CharacterEllipsis" FontSize="13" Foreground="{StaticResource Muted}"/>
+           <TextBlock Text="{Binding Warning}" Foreground="#924916" FontSize="13" Visibility="{Binding WarningVisibility}"/>
+          </StackPanel>
+         </DockPanel>
+        </Border>
+       </DataTemplate></ItemsControl.ItemTemplate>
+      </ItemsControl>
+     </ScrollViewer>
+     <StackPanel Name="Empty" VerticalAlignment="Center" Margin="0,0,0,10">
+      <Viewbox Height="76"><Canvas Width="122" Height="82">
+       <Ellipse Canvas.Left="21" Width="80" Height="80" Fill="#E8EFFF"/>
+       <Path Canvas.Left="35" Canvas.Top="16" Width="55" Height="51" StrokeThickness="3.6" Fill="#B9D2FF" Data="M3,20 V10 Q3,4 10,4 H21 L27,11 H44 Q51,11 51,18 V39 Q51,46 44,46 H10 Q3,46 3,39 Z M4,18 H35"/>
+       <Path Canvas.Left="65" Canvas.Top="41" Width="36" Height="36" StrokeThickness="3.6" Fill="White" Data="M25,14 A11,11 0 1 1 3,14 A11,11 0 1 1 25,14 M22,22 L32,32"/>
+       <Path Canvas.Left="9" Canvas.Top="27" Stroke="#7198EC" Data="M7,2 V12 M2,7 H12"/>
+       <Path Canvas.Left="91" Canvas.Top="9" Stroke="#7198EC" Data="M6,2 V10 M2,6 H10"/>
+      </Canvas></Viewbox>
+      <TextBlock Name="EmptyTitle" TextAlignment="Center" Margin="0,9,0,4" FontSize="18" FontWeight="SemiBold"/>
+     </StackPanel>
+    </Grid>
+    <Border Grid.Row="2" Padding="22,15" BorderThickness="0,1,0,0" BorderBrush="#77FFFFFF">
+     <DockPanel>
+      <Button Name="Clean" DockPanel.Dock="Right" Background="#182848">
+       <StackPanel Orientation="Horizontal"><Viewbox Width="19"><Path Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Data="{StaticResource Trash}"/></Viewbox><TextBlock Name="CleanLabel" Margin="8,0,0,0"/></StackPanel>
+      </Button>
+      <StackPanel VerticalAlignment="Center"><TextBlock Name="Selection" FontWeight="SemiBold"/></StackPanel>
+     </DockPanel>
+    </Border>
+   </Grid>
+  </Border>
+  <DockPanel Name="Footer" Grid.Row="4" Margin="5,10,5,0">
+   <Button Name="Notes" Content="Scan notes" DockPanel.Dock="Right" Padding="10,4"/>
+   <TextBlock Name="Status" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" FontSize="13"/>
+  </DockPanel>
+ </Grid>
+ </Grid>
+</Window>
